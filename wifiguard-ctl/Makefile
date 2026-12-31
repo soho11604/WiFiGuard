@@ -8,7 +8,7 @@ TOOL_NAME = wifiguard-ctl
 
 wifiguard-ctl_FILES = main.m
 wifiguard-ctl_CFLAGS = -fobjc-arc -Wall
-wifiguard-ctl_FRAMEWORKS = Foundation SystemConfiguration
+wifiguard-ctl_FRAMEWORKS = Foundation CoreFoundation SystemConfiguration
 wifiguard-ctl_CODESIGN_FLAGS = -Sentitlements.plist
 wifiguard-ctl_INSTALL_PATH = /usr/bin
 

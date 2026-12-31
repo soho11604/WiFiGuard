@@ -1,0 +1,40 @@
+#!/bin/sh
+set +e
+
+CTL=""
+PLIST=""
+
+if [ -x "/usr/bin/wifiguard-ctl" ]; then
+    CTL="/usr/bin/wifiguard-ctl"
+    PLIST="/Library/LaunchDaemons/com.antigravity.wifiguard.daemon.plist"
+elif [ -x "/var/jb/usr/bin/wifiguard-ctl" ]; then
+    CTL="/var/jb/usr/bin/wifiguard-ctl"
+    PLIST="/var/jb/Library/LaunchDaemons/com.antigravity.wifiguard.daemon.plist"
+    if [ -f "$PLIST" ]; then
+        sed -i 's|<string>/usr/bin/wifiguard-ctl</string>|<string>/var/jb/usr/bin/wifiguard-ctl</string>|g' "$PLIST" 2>/dev/null || true
+    fi
+fi
+
+# Run initial LAN anonymization & AWDL quiet sync immediately on install.
+if [ -n "$CTL" ]; then
+    "$CTL" sync >/dev/null 2>&1 || true
+fi
+
+# Ensure strict launchd ownership/permissions and load the background daemon.
+if [ -n "$PLIST" ] && [ -f "$PLIST" ]; then
+    chown 0:0 "$PLIST" 2>/dev/null || true
+    chmod 644 "$PLIST" 2>/dev/null || true
+
+    LAUNCHCTL=""
+    for lc in /usr/bin/launchctl /bin/launchctl /var/jb/usr/bin/launchctl; do
+        if [ -x "$lc" ]; then LAUNCHCTL="$lc"; break; fi
+    done
+
+    if [ -n "$LAUNCHCTL" ]; then
+        "$LAUNCHCTL" bootout system/com.antigravity.wifiguard.daemon >/dev/null 2>&1 || true
+        "$LAUNCHCTL" unload "$PLIST" >/dev/null 2>&1 || true
+        "$LAUNCHCTL" bootstrap system "$PLIST" >/dev/null 2>&1 || "$LAUNCHCTL" load -w "$PLIST" >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

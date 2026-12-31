@@ -10,7 +10,7 @@
 			<key>label</key>
 			<string>Chung</string>
 			<key>footerText</key>
-			<string>WiFiGuard chỉ inject vào SpringBoard và Cài đặt (không đụng NVRAM hay wifid) để đảm bảo an toàn, không gây bootloop.</string>
+			<string>WiFiGuard v1.1.0 tự động chạy nền an toàn khi cài đặt (không đụng NVRAM hay wifid, không gây bootloop). Khi gỡ tweak trong Sileo, tên máy gốc và AWDL sẽ tự động khôi phục.</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -32,7 +32,7 @@
 			<key>label</key>
 			<string>Ổn định &amp; Bắt sóng Wi-Fi</string>
 			<key>footerText</key>
-			<string>Giữ Wi-Fi hoạt động khi khóa màn hình (tránh rớt mạng lúc mở máy, hao pin chờ nhẹ) và gỡ ngưỡng ẩn mạng yếu -80 dBm trong Cài đặt Wi-Fi.</string>
+			<string>Giữ Wi-Fi sống khi khóa màn hình (hết rớt mạng/trễ khi mở máy) và gỡ giới hạn ẩn mạng sóng yếu -80 dBm trong Cài đặt Wi-Fi.</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -66,9 +66,53 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Ẩn danh Mạng LAN (An toàn)</string>
+			<string>Ẩn danh Mạng LAN (Tự động — Không cần Terminal)</string>
 			<key>footerText</key>
-			<string>1) Bật Địa chỉ Wi-Fi Riêng tư trong Cài đặt → Wi-Fi → (i). 2) Chạy 'sudo wifiguard-ctl anonymize' qua NewTerm/SSH để ẩn danh tên máy trong DHCP &amp; mDNS. 3) Chạy 'sudo wifiguard-ctl quiet-awdl' để giảm lag nhảy kênh AWDL. 4) Cài hồ sơ DoH đi kèm để mã hóa toàn bộ DNS.</string>
+			<string>Tự động đổi tên máy sang device-XXXX (ẩn tên thật trên router DHCP &amp; mDNS .local) và tắt tạm awdl0 để giảm giật lag nhảy kênh 100–300 ms. Tắt mục AWDL nếu bạn cần dùng AirDrop.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.antigravity.wifiguard</string>
+			<key>key</key>
+			<string>anonymizeLAN</string>
+			<key>label</key>
+			<string>Ẩn danh tên máy LAN (DHCP + mDNS)</string>
+			<key>PostNotification</key>
+			<string>com.antigravity.wifiguard/SyncDaemon</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.antigravity.wifiguard</string>
+			<key>key</key>
+			<string>quietAWDL</string>
+			<key>label</key>
+			<string>Tắt tạm AWDL (Giảm lag &amp; ẩn P2P)</string>
+			<key>PostNotification</key>
+			<string>com.antigravity.wifiguard/SyncDaemon</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Đổi tên LAN ngẫu nhiên mới</string>
+			<key>action</key>
+			<string>rotateLanName</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Hệ thống</string>
+			<key>footerText</key>
+			<string>Nhớ bật thêm Địa chỉ Wi-Fi Riêng tư trong Cài đặt → Wi-Fi → (i) và cài hồ sơ DNS mã hóa DoH đi kèm.</string>
 		</dict>
 		<dict>
 			<key>cell</key>

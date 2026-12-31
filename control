@@ -1,8 +1,8 @@
 Package: com.antigravity.wifiguard
 Name: WiFiGuard
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm
-Description: Bootloop-safe Wi-Fi keep-alive, RSSI scan threshold unlock (-80 dBm), and LAN privacy toolkit (hostname anonymizer & AWDL quiet mode) for jailbroken iOS 14-16.
+Description: Auto-configured bootloop-safe Wi-Fi keep-alive, RSSI scan unlock (-80 dBm), automatic LAN hostname anonymizer (DHCP + mDNS), and AWDL quiet mode with Settings toggles for iOS 15-16 Dopamine RootHide & Rootless.
 Maintainer: WiFiGuard
 Author: WiFiGuard
 Section: Tweaks

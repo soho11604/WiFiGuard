@@ -1,4 +1,7 @@
 #import "WGPRootListController.h"
+#import <UIKit/UIKit.h>
+#import <CoreFoundation/CoreFoundation.h>
+#import <notify.h>
 #import <spawn.h>
 #import <sys/wait.h>
 #import <unistd.h>
@@ -18,6 +21,23 @@
         _specifiers = [self loadSpecifiersFromPlistName:@"Root" target:self];
     }
     return _specifiers;
+}
+
+- (void)rotateLanName {
+    double now = [[NSDate date] timeIntervalSince1970];
+    CFStringRef domain = CFSTR("com.antigravity.wifiguard");
+    CFPreferencesSetAppValue(CFSTR("anonymizeLAN"), kCFBooleanTrue, domain);
+    CFPreferencesSetAppValue(CFSTR("rotateTimestamp"), (__bridge CFNumberRef)@(now), domain);
+    CFPreferencesAppSynchronize(domain);
+
+    notify_post("com.antigravity.wifiguard/SyncDaemon");
+
+    UIAlertController *alert = [UIAlertController
+        alertControllerWithTitle:@"WiFiGuard"
+                         message:@"Đã gửi lệnh tạo tên LAN ngẫu nhiên mới (device-XXXX). Hãy tắt rồi bật lại Wi-Fi để router và mạng LAN cập nhật tên mới."
+                  preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)respringDevice {

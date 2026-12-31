@@ -1,36 +1,18 @@
-# WiFiGuard — Tweak Ổn định Wi-Fi & Ẩn danh Mạng LAN cho iOS 15–16 Dopamine RootHide
+# WiFiGuard v1.1.0 — Tweak Ổn định Wi-Fi & Ẩn danh Mạng LAN Tự động (iOS 15–16 Dopamine RootHide)
 
-Tweak Theos tối ưu riêng cho **iOS 15–16 Dopamine RootHide** (`THEOS_PACKAGE_SCHEME=roothide`, `iphoneos-arm64e`, dùng chuẩn `<roothide.h>` + `jbroot()`), đồng thời tương thích ngược với Dopamine rootless thường.
+Bản **v1.1.0** đã tích hợp sẵn **tự động ẩn danh tên máy LAN (`anonymize`) và tắt tạm `awdl0` (`quiet-awdl`) ngay bên trong file `.deb`** (kèm dịch vụ nền siêu nhẹ và nút bật/tắt trong **Cài đặt → WiFiGuard** — **không cần gõ lệnh Terminal/SSH**).
 
-## Thiết kế An toàn & Giữ nguyên khả năng ẩn Jailbreak của RootHide
-- **KHÔNG** đụng `nvram wifiaddr` hay `ifconfig en0 ether` (tránh bootloop / mất kích hoạt).
-- **KHÔNG** inject vào `wifid`, `configd`, hay bất kỳ ứng dụng ngân hàng/game nào (chỉ inject vào `SpringBoard` và `Preferences`) — giữ trọn lợi thế ẩn jailbreak của **Dopamine RootHide**.
-- **Đủ quyền chuẩn RootHide** cho công cụ dòng lệnh `wifiguard-ctl` (`platform-application`, `no-sandbox`, `AppBundles`, `AppDataContainers`, `SCPreferences-write-access`) và lưu dữ liệu sao lưu bên trong `jbroot(/var/...)`.
+## Điểm mới ở v1.1.0
+- **Cài xong chạy ngay (`postinst`):** Ngay khi bạn cài `.deb` trong Sileo/Zebra, `WiFiGuard` tự sao lưu tên máy gốc, đổi tên LAN sang dạng trung tính `device-XXXX` (chặn lộ tên thật trên DHCP router & mDNS `.local`) và tắt tạm `awdl0`.
+- **Điều khiển hoàn toàn trong Cài đặt → WiFiGuard:**
+  - Công tắc **Ẩn danh tên máy LAN (DHCP + mDNS)** — tắt đi sẽ tự khôi phục tên gốc!
+  - Công tắc **Tắt tạm AWDL (Giảm lag & ẩn P2P)** — tắt đi là dùng lại AirDrop ngay lập tức!
+  - Nút **Đổi tên LAN ngẫu nhiên mới** — 1 chạm tạo mã `device-XXXX` mới.
+- **Tự động dọn sạch khi gỡ cài đặt (`prerm`):** Khi gỡ `WiFiGuard` trong Sileo, tên máy gốc và `awdl0` tự động được khôi phục về nguyên bản.
+- **An toàn & giữ nguyên khả năng ẩn Jailbreak của RootHide:** Không đụng NVRAM, không inject vào `wifid`, `configd` hay bất kỳ ứng dụng ngân hàng/game nào.
 
-## Tính năng
-
-1. **Giữ Wi-Fi sống khi khóa màn hình (`Keep-Alive`):** Dùng `MobileWiFi.framework` (nạp động `dlopen`) giữ Wi-Fi liên tục khi tắt màn hình, hết cảnh trễ/rớt kết nối mỗi lần mở máy.
-2. **Gỡ giới hạn sóng yếu `-80 dBm` (`WFScanRequest`):** Hiển thị và cho phép kết nối các điểm phát Wi-Fi yếu ở xa mà iOS mặc định ẩn đi.
-3. **Ẩn danh tên máy trong mạng LAN (`wifiguard-ctl`):** Đổi `LocalHostName` & `ComputerName` qua `SCPreferences` sang mã trung tính (`device-XXXX`), che tên thật trên bảng DHCP router (Option 12) và mDNS `.local` (tự sao lưu tên gốc vào `jbroot` để khôi phục bất kỳ lúc nào).
-4. **Chế độ yên tĩnh `AWDL` (`wifiguard-ctl quiet-awdl`):** Tắt tạm `awdl0` giảm các đợt nhảy ping 100–300 ms và hạn chế phát hiện P2P xung quanh (tự bật lại sau khi khởi động lại máy).
-5. **DNS Mã hóa toàn hệ thống (`profiles/WiFiGuard-Cloudflare-DoH.mobileconfig`):** Hồ sơ Cloudflare DoH `1.1.1.1` chuẩn Apple — chống lộ tên miền truy cập trong LAN, không dùng khe VPN.
-
-## Cách build file `.deb` RootHide không cần Mac (GitHub Actions)
-
-1. Tạo một repository mới trên GitHub và đẩy toàn bộ thư mục `WiFiGuard` này lên nhánh `main`.
-2. Mở tab **Actions → Build WiFiGuard (.deb)** → bấm **Run workflow** (hoặc chờ tự chạy khi push).
-3. Tải artifact **`WiFiGuard-debs`** → lấy file **`WiFiGuard-1.0.0-roothide.deb`** (chuẩn `iphoneos-arm64e`, cài thẳng vào Sileo/Zebra trên Dopamine RootHide mà **không cần chuyển đổi qua RootHide Patcher**).
-
-## Cài đặt & Sử dụng trên iPhone (Dopamine RootHide)
-
-1. Cài **`WiFiGuard-1.0.0-roothide.deb`** qua **Sileo** hoặc **Zebra** → Respring.
-2. Vào **Cài đặt → WiFiGuard** bật giữ sóng khi khóa màn hình và gỡ giới hạn `-80 dBm`.
-3. Vào **Cài đặt → Wi-Fi → `(i)`** ở từng mạng Wi-Fi → bật **Địa chỉ Wi-Fi Riêng tư (Private Wi-Fi Address)**.
-4. Mở **NewTerm** (hoặc SSH vào máy) chạy lệnh ẩn danh LAN:
-   ```bash
-   wifiguard-ctl status
-   sudo wifiguard-ctl anonymize
-   sudo wifiguard-ctl quiet-awdl
-   ```
-   *(Khôi phục tên máy gốc bất cứ lúc nào: `sudo wifiguard-ctl restore`)*
-5. Cài file `profiles/WiFiGuard-Cloudflare-DoH.mobileconfig` trên iPhone (**Cài đặt → Đã tải về hồ sơ**) để mã hóa toàn bộ truy vấn DNS.
+## Cài đặt & Sử dụng
+1. Build trên GitHub Actions → tải **`WiFiGuard-1.1.0-roothide.deb`** (cho Dopamine RootHide) hoặc **`WiFiGuard-1.1.0-rootless.deb`** (cho Dopamine rootless thường).
+2. Cài file `.deb` qua **Sileo / Zebra** → **Respring** → **Tắt rồi bật lại Wi-Fi** trên iPhone (để router cập nhật tên `device-XXXX` mới).
+3. Kiểm tra **Cài đặt → Wi-Fi → `(i)`** đảm bảo đã bật **Địa chỉ Wi-Fi Riêng tư**.
+4. Cài thêm hồ sơ **`profiles/WiFiGuard-Cloudflare-DoH.mobileconfig`** để mã hóa toàn bộ truy vấn DNS trong LAN.

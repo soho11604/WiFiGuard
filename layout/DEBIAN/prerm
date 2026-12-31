@@ -1,0 +1,35 @@
+#!/bin/sh
+set +e
+
+# On uninstall (remove/purge), stop the daemon and cleanly restore original hostname + AWDL.
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    CTL=""
+    PLIST=""
+
+    if [ -x "/usr/bin/wifiguard-ctl" ]; then
+        CTL="/usr/bin/wifiguard-ctl"
+        PLIST="/Library/LaunchDaemons/com.antigravity.wifiguard.daemon.plist"
+    elif [ -x "/var/jb/usr/bin/wifiguard-ctl" ]; then
+        CTL="/var/jb/usr/bin/wifiguard-ctl"
+        PLIST="/var/jb/Library/LaunchDaemons/com.antigravity.wifiguard.daemon.plist"
+    fi
+
+    LAUNCHCTL=""
+    for lc in /usr/bin/launchctl /bin/launchctl /var/jb/usr/bin/launchctl; do
+        if [ -x "$lc" ]; then LAUNCHCTL="$lc"; break; fi
+    done
+
+    if [ -n "$LAUNCHCTL" ]; then
+        "$LAUNCHCTL" bootout system/com.antigravity.wifiguard.daemon >/dev/null 2>&1 || true
+        if [ -n "$PLIST" ]; then
+            "$LAUNCHCTL" unload "$PLIST" >/dev/null 2>&1 || true
+        fi
+    fi
+
+    if [ -n "$CTL" ]; then
+        "$CTL" restore >/dev/null 2>&1 || true
+        "$CTL" enable-awdl >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

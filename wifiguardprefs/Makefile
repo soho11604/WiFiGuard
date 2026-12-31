@@ -7,7 +7,7 @@ include $(THEOS)/makefiles/common.mk
 BUNDLE_NAME = WiFiGuardPrefs
 
 WiFiGuardPrefs_FILES = WGPRootListController.m
-WiFiGuardPrefs_FRAMEWORKS = UIKit Foundation
+WiFiGuardPrefs_FRAMEWORKS = UIKit Foundation CoreFoundation
 WiFiGuardPrefs_PRIVATE_FRAMEWORKS = Preferences
 WiFiGuardPrefs_INSTALL_PATH = /Library/PreferenceBundles
 WiFiGuardPrefs_CFLAGS = -fobjc-arc -Wall
