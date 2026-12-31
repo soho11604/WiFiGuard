@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>1.1.1.1</string>
+					<string>1.0.0.1</string>
+					<string>2606:4700:4700::1111</string>
+					<string>2606:4700:4700::1001</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://cloudflare-dns.com/dns-query</string>
+			</dict>
+			<key>PayloadDescription</key>
+			<string>Mã hóa toàn bộ truy vấn DNS bằng Cloudflare DNS-over-HTTPS (chống rò rỉ tên miền trong mạng LAN).</string>
+			<key>PayloadDisplayName</key>
+			<string>WiFiGuard Encrypted DNS (Cloudflare DoH)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.antigravity.wifiguard.dns.cloudflare</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>A8E4C712-9F31-4D5A-8B20-3C7E6A91D402</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Hồ sơ cấu hình DNS mã hóa chuẩn Apple (iOS 14+) đi kèm WiFiGuard. Không cần VPN, an toàn và có thể gỡ bất cứ lúc nào trong Cài đặt.</string>
+	<key>PayloadDisplayName</key>
+	<string>WiFiGuard DNS Mã hóa (1.1.1.1 DoH)</string>
+	<key>PayloadIdentifier</key>
+	<string>com.antigravity.wifiguard.profile.doh</string>
+	<key>PayloadOrganization</key>
+	<string>WiFiGuard</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>5C19B0E4-72A8-41E3-9D6B-1F4A8E2C7B09</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

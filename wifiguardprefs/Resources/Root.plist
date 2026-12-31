@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Chung</string>
+			<key>footerText</key>
+			<string>WiFiGuard chỉ inject vào SpringBoard và Cài đặt (không đụng NVRAM hay wifid) để đảm bảo an toàn, không gây bootloop.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.antigravity.wifiguard</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Bật WiFiGuard</string>
+			<key>PostNotification</key>
+			<string>com.antigravity.wifiguard/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Ổn định &amp; Bắt sóng Wi-Fi</string>
+			<key>footerText</key>
+			<string>Giữ Wi-Fi hoạt động khi khóa màn hình (tránh rớt mạng lúc mở máy, hao pin chờ nhẹ) và gỡ ngưỡng ẩn mạng yếu -80 dBm trong Cài đặt Wi-Fi.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.antigravity.wifiguard</string>
+			<key>key</key>
+			<string>keepWiFiAlive</string>
+			<key>label</key>
+			<string>Giữ Wi-Fi khi khóa màn hình</string>
+			<key>PostNotification</key>
+			<string>com.antigravity.wifiguard/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.antigravity.wifiguard</string>
+			<key>key</key>
+			<string>removeRSSILimit</string>
+			<key>label</key>
+			<string>Gỡ giới hạn sóng yếu (-80 dBm)</string>
+			<key>PostNotification</key>
+			<string>com.antigravity.wifiguard/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Ẩn danh Mạng LAN (An toàn)</string>
+			<key>footerText</key>
+			<string>1) Bật Địa chỉ Wi-Fi Riêng tư trong Cài đặt → Wi-Fi → (i). 2) Chạy 'sudo wifiguard-ctl anonymize' qua NewTerm/SSH để ẩn danh tên máy trong DHCP &amp; mDNS. 3) Chạy 'sudo wifiguard-ctl quiet-awdl' để giảm lag nhảy kênh AWDL. 4) Cài hồ sơ DoH đi kèm để mã hóa toàn bộ DNS.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Áp dụng (Respring)</string>
+			<key>action</key>
+			<string>respringDevice</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>WiFiGuard</string>
+</dict>
+</plist>
