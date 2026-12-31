@@ -180,15 +180,6 @@ static void WGPrefsChangedCallback(CFNotificationCenterRef center, void *observe
 
 #pragma mark - Constructor
 
-static BOOL gScanHooksInitialized = NO;
-
-static void WGInitWiFiScanHooksIfReady(void) {
-    if (!gScanHooksInitialized && NSClassFromString(@"WFScanRequest")) {
-        gScanHooksInitialized = YES;
-        %init(WiFiScanHooks);
-    }
-}
-
 %ctor {
     @autoreleasepool {
         WGReloadPrefs();
@@ -207,19 +198,23 @@ static void WGInitWiFiScanHooksIfReady(void) {
             %init(SpringBoardHooks);
             WGApplyKeepAliveState();
         } else if ([bundleID isEqualToString:@"com.apple.Preferences"]) {
-            // WiFiKit is loaded lazily when entering Settings -> Wi-Fi.
-            WGInitWiFiScanHooksIfReady();
-            if (!gScanHooksInitialized) {
+            // WiFiKit is loaded lazily when entering Settings -> Wi-Fi; %init safely
+            // binds when the class exists, or observes bundle load dynamically.
+            if (NSClassFromString(@"WFScanRequest")) {
+                %init(WiFiScanHooks);
+            } else {
                 __block id observer = nil;
                 observer = [[NSNotificationCenter defaultCenter]
                     addObserverForName:NSBundleDidLoadNotification
                                 object:nil
                                  queue:[NSOperationQueue mainQueue]
                             usingBlock:^(NSNotification *note) {
-                                WGInitWiFiScanHooksIfReady();
-                                if (gScanHooksInitialized && observer) {
-                                    [[NSNotificationCenter defaultCenter] removeObserver:observer];
-                                    observer = nil;
+                                if (NSClassFromString(@"WFScanRequest")) {
+                                    %init(WiFiScanHooks);
+                                    if (observer) {
+                                        [[NSNotificationCenter defaultCenter] removeObserver:observer];
+                                        observer = nil;
+                                    }
                                 }
                             }];
             }
