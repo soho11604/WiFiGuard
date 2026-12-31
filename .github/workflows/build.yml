@@ -25,7 +25,6 @@ jobs:
       - name: Install roothide/theos, Swift Linux toolchain, iOS 16.5 SDK, and ldid
         run: |
           set -euo pipefail
-          # Official RootHide Theos fork (100% compatible with roothide + rootless + rootfull)
           git clone --quiet --recursive https://github.com/roothide/theos.git "$THEOS"
           curl -sSL https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu20.04.tar.xz \
             | tar -xJf - -C "$THEOS/toolchain/"
@@ -36,18 +35,24 @@ jobs:
           chmod +x "$THEOS/bin/ldid"
           echo "$THEOS/bin" >> "$GITHUB_PATH"
 
+      - name: Fix DEBIAN script and LaunchDaemon permissions (LF + chmod)
+        run: |
+          sed -i 's/\r$//' layout/DEBIAN/postinst layout/DEBIAN/prerm
+          chmod 0755 layout/DEBIAN/postinst layout/DEBIAN/prerm
+          chmod 0644 layout/Library/LaunchDaemons/com.antigravity.wifiguard.daemon.plist
+
       - name: Build RootHide package (iOS 15-16 Dopamine RootHide, iphoneos-arm64e)
         run: |
           mkdir -p dist
           rm -rf packages
           make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
-          cp packages/*_iphoneos-arm64e.deb dist/WiFiGuard-1.0.0-roothide.deb
+          cp packages/*_iphoneos-arm64e.deb dist/WiFiGuard-1.1.0-roothide.deb
 
       - name: Build Rootless package (standard Dopamine / palera1n, iphoneos-arm64)
         run: |
           rm -rf packages
           make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
-          cp packages/*_iphoneos-arm64.deb dist/WiFiGuard-1.0.0-rootless.deb
+          cp packages/*_iphoneos-arm64.deb dist/WiFiGuard-1.1.0-rootless.deb
 
       - name: Upload built .deb packages
         uses: actions/upload-artifact@v4
